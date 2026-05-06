@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "title": "sample parameters",
+    "description": "サンプル",
+    "tags": ["サンプル"]
+  },
+  "arrays": {
+    "max_record": 1500,
+    "max_arc_segments": 2000,
+    "max_satellite": 200,
+    "max_gps": 40,
+    "max_glonass": 40,
+    "max_galileo": 40,
+    "max_qzss": 10
+  },
+  "signals": {
+    "gps": {
+      "f1_hz": 1575420000,
+      "p1_obs": "C1C",
+      "l1_obs": "L1C",
+      "f2_hz": 1227600000,
+      "p2_obs": "C2W",
+      "l2_obs": "L2W"
+    },
+    "glonass": {
+      "f1_base_hz": 1602000000,
+      "f1_delta_hz": 562500,
+      "p1_obs": "C1C",
+      "l1_obs": "L1C",
+      "f2_base_hz": 1246000000,
+      "f2_delta_hz": 437500,
+      "p2_obs": "C2C",
+      "l2_obs": "L2C"
+    },
+    "galileo": {
+      "f1_hz": 1575420000,
+      "p1_obs": "C1X",
+      "l1_obs": "L1X",
+      "f2_hz": 1176450000,
+      "p2_obs": "C5X",
+      "l2_obs": "L5X"
+    },
+    "qzss": {
+      "f1_hz": 1575420000,
+      "p1_obs": "C1C",
+      "l1_obs": "L1C",
+      "f2_hz": 1176450000,
+      "p2_obs": "C5X",
+      "l2_obs": "L5X"
+    }
+  }
+}

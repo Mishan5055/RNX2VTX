@@ -1,0 +1,15 @@
+{
+  "profile": {
+    "title": "sample parameters",
+    "description": "サンプル",
+    "tags": ["サンプル"]
+  },
+  "epochs_per_day": 2880,
+  "arcs": {
+    "zenith_threshold_deg": 30,
+    "null_threshold_epochs": 2,
+    "tec_threshold_tecu": 1.5,
+    "valid_data_length_epochs": 60,
+    "rotation_threshold": 3
+  }
+}
