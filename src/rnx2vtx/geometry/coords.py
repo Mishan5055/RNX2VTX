@@ -85,3 +85,19 @@ class BLH:
     lat: float
     lon: float
     height: float
+
+@dataclass
+class ENU:
+    '''
+    Description:
+        ENU coordinates [m]
+    Args:
+        E: East coordinate [m]
+        N: North coordinate [m]
+        U: Up coordinate [m]
+    Returns:
+        ENU coordinates [m]
+    '''
+    E: float
+    N: float
+    U: float

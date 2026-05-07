@@ -1,15 +1,15 @@
 from __future__ import annotations
-from .coords import ECEF, BLH
-from .wgs import Ellipsoid
+from .coords import ECEF, BLH, ENU
+from .wgs import EllipsoidWGS84
 import math
 
-def ECEF2BLH(ecef: ECEF, ellipsoid: Ellipsoid) -> BLH:
+def ECEF2BLH(ecef: ECEF, ellipsoid: EllipsoidWGS84) -> BLH:
     '''
     Description:
         Convert ECEF to BLH
     Args:
         ecef: ECEF coordinates [m]
-        ellipsoid: Ellipsoid [WGS84]
+        ellipsoid: EllipsoidWGS84 [WGS84]
     Returns:
         BLH coordinates [deg, deg, m]
     '''
@@ -32,13 +32,13 @@ def ECEF2BLH(ecef: ECEF, ellipsoid: Ellipsoid) -> BLH:
     height = (p/math.cos(math.radians(lat))) - n
     return BLH(lat=lat, lon=lon, height=height)
 
-def BLH2ECEF(blh: BLH, ellipsoid: Ellipsoid) -> ECEF:
+def BLH2ECEF(blh: BLH, ellipsoid: EllipsoidWGS84) -> ECEF:
     '''
     Description:
         Convert BLH to ECEF
     Args:
         blh: BLH coordinates [deg, deg, m]
-        ellipsoid: Ellipsoid [WGS84]
+        ellipsoid: EllipsoidWGS84  [WGS84]
     Returns:
         ECEF coordinates [m]
     '''
@@ -49,3 +49,28 @@ def BLH2ECEF(blh: BLH, ellipsoid: Ellipsoid) -> ECEF:
     Y = (n + blh.height) * math.cos(math.radians(blh.lat)) * math.sin(math.radians(blh.lon))
     Z = (n * (1 - e2) + blh.height) * math.sin(math.radians(blh.lat))
     return ECEF(X=X, Y=Y, Z=Z)
+
+def ECEF2ENU(base: ECEF, target: ECEF) -> ENU:
+    '''
+    Description:
+        Convert ECEF to ENU
+    Args:
+        base: Base ECEF coordinates [m]
+        target: Target ECEF coordinates [m]
+    Returns:
+        ENU coordinates [m]
+    '''
+    # ENU の回転は「基準点（base）の緯度経度」で決まる。
+    d = target - base
+    blh = ECEF2BLH(base, EllipsoidWGS84())
+
+    lam = math.radians(blh.lon)  # longitude [rad]
+    phi = math.radians(blh.lat)  # latitude [rad]
+
+    c_l, s_l = math.cos(lam), math.sin(lam)
+    c_b, s_b = math.cos(phi), math.sin(phi)
+
+    enu_x = -s_l * d.X + c_l * d.Y
+    enu_y = -s_b * c_l * d.X - s_b * s_l * d.Y + c_b * d.Z
+    enu_z = c_b * c_l * d.X + c_b * s_l * d.Y + s_b * d.Z
+    return ENU(E=enu_x, N=enu_y, U=enu_z)

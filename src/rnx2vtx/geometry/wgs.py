@@ -1,8 +1,8 @@
 from __future__ import annotations
 from dataclasses import dataclass
 
-@dataclass
-class Ellipsoid:
+@dataclass(frozen=True)
+class EllipsoidWGS84:
     '''
     Description:
         WGS84 Ellipsoid
